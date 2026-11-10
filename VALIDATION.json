@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-11-04T00:39:56.227409+00:00",
+  "software": {
+    "compiler": "GCC15.2.0",
+    "FLINT": "3.1.0",
+    "PARI": "2.15.5",
+    "GSL": "2.7.1"
+  },
+  "principality_replay": {
+    "status": "PASS",
+    "targets": 4737,
+    "certificate_nodes": 5759,
+    "norm_checks": 5759,
+    "proved_factor_checks": 21450,
+    "premises": "Proper intermediate fields have class number1; no assumed split-prime or Miller-seed principality.",
+    "replay_binary_sha256": "a66f1298a02d08d75bf84a11137d74fc5f23a6b95cd361201c8805123e606b8c"
+  },
+  "checks": [
+    {
+      "name": "build",
+      "exit": 0
+    },
+    {
+      "name": "bounds",
+      "exit": 0
+    },
+    {
+      "name": "smoke",
+      "exit": 0
+    },
+    {
+      "name": "search-selftest",
+      "exit": 0
+    },
+    {
+      "name": "analytic",
+      "exit": 0
+    },
+    {
+      "name": "full-progression-census",
+      "exit": 0,
+      "expected_stdout": "29146401"
+    }
+  ],
+  "scope": "Complete principality replay, interval calculations, short FK intervals, rejection checks and full progression census.",
+  "full_fk_witness_replay": false
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this repository together with the accompanying paper."
+type: software
+title: "Computations for the class number of the real cyclotomic field of conductor 512"
+authors:
+  - family-names: Grantham
+    given-names: Jon
+  - family-names: Smith
+    given-names: Michael J.

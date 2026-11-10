@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "lo": 1000000000,
+  "hi": 1000004096,
+  "prime_count": 2,
+  "character_tests": 128,
+  "batches": 1,
+  "elapsed_wall_seconds": 0.1410374550614506,
+  "source_identity": {
+    "bin/fk-generate": "65c27aadd95eb1e86649d799c66efd69e6c6cfa44d535d28bc93f840c11f50d5",
+    "fk/replay.py": "05f13462c153b90f72f5021443d5362b6ba2b3048e80606dba8e579520d30547"
+  }
+}
+{
+  "status": "PASS",
+  "lo": 44003367762,
+  "hi": 44003371858,
+  "prime_count": 4,
+  "character_tests": 256,
+  "batches": 1,
+  "elapsed_wall_seconds": 0.2921827039681375,
+  "source_identity": {
+    "bin/fk-generate": "65c27aadd95eb1e86649d799c66efd69e6c6cfa44d535d28bc93f840c11f50d5",
+    "fk/replay.py": "05f13462c153b90f72f5021443d5362b6ba2b3048e80606dba8e579520d30547"
+  }
+}
+{"status": "CHECKPOINT", "targets": 4737, "recovered": 73, "missing": 4664, "certificate_nodes": 764, "wave": 1}
+{
+  "status": "CHECKPOINT",
+  "targets": 4737,
+  "recovered": 73,
+  "missing": 4664,
+  "certificate_nodes": 764,
+  "wave": 1
+}
+{
+  "status": "PASS",
+  "checks": [
+    "3 historical FK examples",
+    "corrupt FK witness rejection",
+    "full principality graph",
+    "corrupt factorization rejection",
+    "wrong norm rejection",
+    "fresh low/high FK batches and independent census",
+    "short independent search and fresh seed/proof replay"
+  ]
+}

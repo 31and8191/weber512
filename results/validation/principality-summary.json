@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "targets": 4737,
+  "certificate_nodes": 5759,
+  "norm_checks": 5759,
+  "proved_factor_checks": 21450,
+  "premises": "Proper intermediate fields have class number1; no assumed split-prime or Miller-seed principality.",
+  "replay_binary_sha256": "a66f1298a02d08d75bf84a11137d74fc5f23a6b95cd361201c8805123e606b8c"
+}

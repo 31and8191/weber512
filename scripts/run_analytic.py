@@ -24,8 +24,8 @@ def main():
             bound=endpoint(text,'g')
             assert bound[0]>-Fraction('2e88') if exponent==13 else bound[0]>0
     if a.part in ('monoid','all'):
-        text=run('monoid',[ROOT/'bin/friedman',128,2**1023,192,ROOT/'data/principal-primes.txt',10000000000,100000,ROOT/'data/ramified-prime.txt'])
-        assert endpoint(text,'g')[0]>Fraction('4.416e103')
-        assert 'prime_count=4737 ideal_generator_count=1' in text
+        text=run('monoid',[ROOT/'bin/friedman',128,2**1023,192,ROOT/'data/principal-primes.txt',116692991,10000,ROOT/'data/ramified-prime.txt'])
+        assert endpoint(text,'g')[0]>Fraction('1.981e105')
+        assert 'prime_count=15900 ideal_generator_count=1' in text
     print(json.dumps(dict(status='PASS',part=a.part)))
 if __name__=='__main__':main()

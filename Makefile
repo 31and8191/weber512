@@ -11,7 +11,7 @@ CXXFLAGS ?= -O2
 
 .PHONY: all native analytic verify verify-primes manifest check smoke clean
 all: native analytic
-native: bin/prime-search bin/prime-replay bin/fk-generate bin/fk-census
+native: bin/prime-search bin/prime-replay
 analytic: bin/residue bin/friedman
 bin:
 	mkdir -p bin
@@ -19,10 +19,6 @@ bin/prime-search: principality/search.cpp | bin
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< -o $@ $(LDFLAGS) -lflint -lpari -lgmp -lmpfr
 bin/prime-replay: principality/replay.cpp | bin
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++17 $< -o $@ $(LDFLAGS) -lpari -lgmp
-bin/fk-generate: fk/generate.cpp | bin
-	$(CXX) $(CXXFLAGS) -std=c++17 $< -o $@
-bin/fk-census: fk/census.cpp | bin
-	$(CXX) $(CXXFLAGS) -std=c++17 $< -o $@
 bin/residue: analytic/proofs/cyclotomic_regulator_bound.cc analytic/bounded.h | bin
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -std=c++20 $< -o $@ $(LDFLAGS) -lflint -lmpfr -lgmp
 bin/friedman: analytic/proofs/friedman_regulator_bound.cc analytic/bounded.h | bin
@@ -37,4 +33,4 @@ verify: manifest check verify-primes
 smoke: native
 	$(PYTHON) -B scripts/smoke.py
 clean:
-	rm -f bin/prime-search bin/prime-replay bin/fk-generate bin/fk-census bin/residue bin/friedman
+	rm -f bin/prime-search bin/prime-replay bin/residue bin/friedman

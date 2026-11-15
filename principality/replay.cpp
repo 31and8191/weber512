@@ -13,7 +13,7 @@ int main(int argc,char**argv){
  pari_init(64000000,65536);
  GEN x=pol_x(0);std::vector<GEN>b(129),c(128);b[0]=stoi(2);b[1]=x;
  for(int j=2;j<=128;j++)b[j]=gsub(gmul(x,b[j-1]),b[j-2]);
- GEN minimal=b[128];b[0]=gen_1;c[0]=gen_1;
+ GEN minimal=b[128];b[0]=pol_1(0);c[0]=pol_1(0);
  for(int j=1;j<128;j++)c[j]=gadd(c[j-1],b[j]);
  pari_sp stable=avma;std::ifstream input(argv[1]);if(!input)return 3;
  std::string line;unsigned norms=0,primes=0;

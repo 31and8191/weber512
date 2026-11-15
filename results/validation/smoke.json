@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "full principality graph",
+    "corrupt factorization rejection",
+    "out-of-order dependency rejection",
+    "valid constant elements in both bases",
+    "wrong norm rejection with expected error",
+    "composite factor rejection with expected error",
+    "short seed-based search with exact replay"
+  ]
+}

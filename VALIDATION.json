@@ -1,48 +1,125 @@
 {
   "status": "PASS",
-  "created_utc": "2026-11-04T00:39:56.227409+00:00",
+  "created_utc": "2026-11-14T23:28:26.280005+00:00",
   "software": {
     "compiler": "GCC15.2.0",
     "FLINT": "3.1.0",
     "PARI": "2.15.5",
-    "GSL": "2.7.1"
+    "GSL": "2.7.1",
+    "principality_checker_compiler": "c++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)"
   },
   "principality_replay": {
     "status": "PASS",
-    "targets": 4737,
-    "certificate_nodes": 5759,
-    "norm_checks": 5759,
-    "proved_factor_checks": 21450,
+    "targets": 15900,
+    "certificate_nodes": 16525,
+    "norm_checks": 16525,
+    "proved_factor_checks": 67917,
     "premises": "Proper intermediate fields have class number1; no assumed split-prime or Miller-seed principality.",
-    "replay_binary_sha256": "a66f1298a02d08d75bf84a11137d74fc5f23a6b95cd361201c8805123e606b8c"
+    "replay_binary_sha256": "787878ace78bef46de2386a0d35f560714d41e64ddcdad01e31c7803b21dcc94",
+    "replay_source_sha256": "95b91f70890b1976f94e49d3eb7288d381715f9af60c12008954c5fcc0f28d7b",
+    "proof_order_sha256": "7f58a683f540bd1e541e5b358cbe086871c773c01325ae104916ed16331cd073",
+    "certificates_sha256": "91340fb28466b0116da17337f874d906b59169dc58d65462cc75bcf7f1fc8c4b",
+    "batch_records": 64,
+    "batches": 259
   },
   "checks": [
     {
-      "name": "build",
-      "exit": 0
+      "name": "all exact certificate norms and prime factors",
+      "status": "PASS"
     },
     {
-      "name": "bounds",
-      "exit": 0
+      "name": "proof graph and target coverage",
+      "status": "PASS"
     },
     {
-      "name": "smoke",
-      "exit": 0
+      "name": "residue and weight intervals",
+      "status": "PASS"
     },
     {
-      "name": "search-selftest",
-      "exit": 0
+      "name": "regulator interval with15900split primes",
+      "status": "PASS"
     },
     {
-      "name": "analytic",
-      "exit": 0
+      "name": "exact bound arithmetic",
+      "status": "PASS"
     },
     {
-      "name": "full-progression-census",
-      "exit": 0,
-      "expected_stdout": "29146401"
+      "name": "corruption controls and short seed search",
+      "status": "PASS"
+    },
+    {
+      "name": "analytic log/endpoint agreement and mismatch rejection",
+      "status": "PASS"
     }
   ],
-  "scope": "Complete principality replay, interval calculations, short FK intervals, rejection checks and full progression census.",
-  "full_fk_witness_replay": false
+  "prime_divisor_exclusion": {
+    "source": "FK11, Corollary1.2",
+    "scope": "No prime below10^9 divides a class number in the Weber tower."
+  },
+  "scope": "Complete certificate replay with the current checker, previously recorded interval calculations, exact endpoint arithmetic and reproduction controls.",
+  "constant_element_regression": {
+    "status": "PASS",
+    "binary_sha256": "787878ace78bef46de2386a0d35f560714d41e64ddcdad01e31c7803b21dcc94",
+    "source_sha256": "95b91f70890b1976f94e49d3eb7288d381715f9af60c12008954c5fcc0f28d7b",
+    "cases": [
+      {
+        "case": "b-constant-valid",
+        "returncode": 0,
+        "stderr": "",
+        "receipt_exists": true
+      },
+      {
+        "case": "b-constant-composite",
+        "returncode": 7,
+        "stderr": "factor primality failure\n",
+        "receipt_exists": false
+      },
+      {
+        "case": "c-constant-valid",
+        "returncode": 0,
+        "stderr": "",
+        "receipt_exists": true
+      },
+      {
+        "case": "c-constant-composite",
+        "returncode": 7,
+        "stderr": "factor primality failure\n",
+        "receipt_exists": false
+      }
+    ]
+  },
+  "analytic_log_cross_checks": {
+    "status": "PASS",
+    "unchanged_reference_logs": "PASS",
+    "stored_intervals_compared_exactly": 4,
+    "negative_controls": [
+      {
+        "case": "hR one-unit log mismatch",
+        "status": "PASS",
+        "rejected_by": "Stored hR endpoints do not match residue.log"
+      },
+      {
+        "case": "negative_kernel one-unit log mismatch",
+        "status": "PASS",
+        "rejected_by": "Stored negative_kernel endpoints do not match weight-13.log"
+      },
+      {
+        "case": "positive_kernel one-unit log mismatch",
+        "status": "PASS",
+        "rejected_by": "Stored positive_kernel endpoints do not match weight-20.log"
+      },
+      {
+        "case": "G_interval one-unit log mismatch",
+        "status": "PASS",
+        "rejected_by": "Stored G_interval endpoints do not match monoid.log"
+      },
+      {
+        "case": "residue upper bound not proved by log",
+        "status": "PASS"
+      }
+    ],
+    "new_interval_calculations": false,
+    "native_replay_repeated": false,
+    "checker_source_sha256": "7e82d67b88877beee1dffaa91d9062eddb19ad40367e384e4637fc9cf7dbcf63"
+  }
 }

@@ -14,8 +14,8 @@ computational checks. The authors are responsible for the content.
   fields.
 - Eduardo Friedman: the regulator identity and weight-function framework. The
   accompanying paper gives the corrected derivative argument used here.
-- Fukuda and Komatsu, and their cited work of Aoki and Fukuda: the prime-divisor
-  criteria. Masley's rank theorem supplies the restriction q=1 mod128 after
-  combining the lower-field class numbers with the analytic bound.
+- Takashi Fukuda and Keiichi Komatsu: the published prime-divisor exclusion,
+  Corollary 1.2 of their 2011 paper, which completes the proof after h<10^9.
+
 
 Bibliographic references are in [docs/references.bib](docs/references.bib).

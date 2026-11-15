@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "targets": 15900,
+  "certificate_nodes": 16525,
+  "norm_checks": 16525,
+  "proved_factor_checks": 67917,
+  "premises": "Proper intermediate fields have class number1; no assumed split-prime or Miller-seed principality.",
+  "replay_binary_sha256": "787878ace78bef46de2386a0d35f560714d41e64ddcdad01e31c7803b21dcc94",
+  "replay_source_sha256": "95b91f70890b1976f94e49d3eb7288d381715f9af60c12008954c5fcc0f28d7b",
+  "proof_order_sha256": "7f58a683f540bd1e541e5b358cbe086871c773c01325ae104916ed16331cd073",
+  "certificates_sha256": "91340fb28466b0116da17337f874d906b59169dc58d65462cc75bcf7f1fc8c4b",
+  "batch_records": 64,
+  "batches": 259
+}

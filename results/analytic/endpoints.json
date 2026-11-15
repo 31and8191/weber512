@@ -16,16 +16,25 @@
     "-17039018383703565221000000000000000000000000000000000000000000000000000000000000000000000"
   ],
   "G_interval": [
-    "44160843111845731460000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
-    "44161722471008582150000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    "1982221810505765127600000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "1991752757674994138100000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
   ],
-  "used_split_primes": 4737,
-  "principal_prime_ideals": 606337,
+  "used_split_primes": 15900,
+  "principal_prime_ideals": 2035201,
   "r_upper": ".142",
   "hR_upper": "7.92e114",
-  "G_lower": "4.416e103",
+  "G_lower": "1.981e105",
   "negative_allowance": "3e96",
-  "R_lower": "1.76e104",
-  "h_upper": "4.5e10",
-  "scope": "4,737 split primes and the prime above 2; coarse negative allowance and exact decimal/rational endpoints."
+  "R_lower": "7.92e105",
+  "h_upper": "1e9",
+  "scope": "15,900 split primes and the prime above2; the existing negative allowance and exact rational endpoint arithmetic.",
+  "maximum_split_prime": 116692991,
+  "contour": "0.401605",
+  "bins": 10000,
+  "bits": 192,
+  "prime_divisor_exclusion": {
+    "reference": "FK11",
+    "result": "Corollary1.2",
+    "excluded_prime_divisors_below": "1e9"
+  }
 }

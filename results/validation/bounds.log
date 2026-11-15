@@ -1,9 +1,16 @@
 {
   "status": "PASS",
-  "split_primes": 4737,
-  "principal_prime_ideals": 606337,
+  "split_primes": 15900,
+  "principal_prime_ideals": 2035201,
   "negative_allowance": "3e96",
-  "R_lower": "1.76e104",
-  "h_upper": "4.5e10",
-  "scope": "Exact endpoint arithmetic and small ideal-norm census; not a fresh interval integral or full FK replay."
+  "R_lower": "7.92e105",
+  "h_upper": "1e9",
+  "matched_log_intervals": [
+    "hR",
+    "negative_kernel",
+    "positive_kernel",
+    "G_interval"
+  ],
+  "residue_upper_checked": true,
+  "scope": "Exact log/endpoint agreement, endpoint arithmetic and small ideal-norm census; new interval calculations and principality replay are separate checks."
 }

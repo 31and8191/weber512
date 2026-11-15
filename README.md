@@ -1,22 +1,28 @@
 # The class number of the real cyclotomic field of conductor 512
 
-Computational repository by **Jon Grantham and Michael J. Smith** for the unconditional result
-**h(Q(zeta_512)^+) = 1**. The field has degree 128 and discriminant 2^1023.
+Computational repository by **Jon Grantham and Michael J. Smith** for the
+unconditional result **h(Q(zeta_512)^+) = 1**. The field has degree 128 and
+discriminant 2^1023.
 
 The repository contains:
 
-- The 4,737 split rational primes used in the analytic calculation, with compact
-  principality certificates for them and their dependencies.
+- The 15,900 completely split rational primes used in the regulator calculation.
+- 16,525 principality certificates, including 624 supporting split primes and
+  the prime above 2, with an explicit deduction order.
 - A sparse-element search program and a separate PARI-only certificate checker.
 - The interval-arithmetic sources and inputs for the residue and regulator bounds.
-- Code to regenerate and independently check the Fukuda–Komatsu witnesses for
-  all 29,146,401 relevant primes q below 45 billion.
+
+The analytic class number formula gives hR<7.92e114. Friedman's identity and the
+principal ideals give R>7.92e105, hence h<10^9. Fukuda--Komatsu's published
+Corollary 1.2 excludes every prime below 10^9 from dividing h, so h=1.
+
+See [CHANGELOG.md](CHANGELOG.md) for changes between editions.
 
 ## Build and check
 
-Requirements: Python 3.10 or later, a C++20 compiler with 128-bit integer support (GCC or Clang), FLINT 3 with Arb, PARI,
-GMP, MPFR, and GSL, including development headers. Python uses only its standard
-library.
+Requirements: Python 3.10 or later, a C++20 compiler with 128-bit integer support
+(GCC or Clang), FLINT 3 with Arb, PARI, GMP, MPFR and GSL, including development
+headers. Python uses only its standard library.
 
 ```sh
 make -j1 PREFIX=/path/to/library/installation
@@ -24,64 +30,44 @@ make verify
 make smoke
 ```
 
-For libraries installed in standard compiler search paths, use `make -j1`.
-`FLINT_PREFIX`, `PARI_PREFIX`, `GSL_PREFIX`, `CXX`, `CPPFLAGS`, and `LDFLAGS`
-can be supplied separately. See [reproduction instructions](docs/REPRODUCE.md).
+For libraries in standard compiler search paths, use `make -j1`.
+`FLINT_PREFIX`, `PARI_PREFIX`, `GSL_PREFIX`, `CXX`, `CPPFLAGS` and `LDFLAGS`
+can be supplied separately. See the [reproduction instructions](docs/REPRODUCE.md).
 
 `make verify` checks every distributed principality certificate and the exact
-arithmetic used to shorten the analytic bounds. It does not run the interval
-integration or the full FK computation. `make smoke` regenerates two small FK
-batches, replays three recorded examples, exercises the prime search,
-and confirms rejection of corrupted evidence.
+arithmetic of the analytic bounds, including exact agreement between the stored
+endpoints and the retained calculation logs. `make smoke` checks rejection of corrupted
+certificates and runs a short search from the published Miller seeds.
 
-To recompute the interval bounds:
+To recompute the rigorous interval bounds:
 
 ```sh
 python3 -B scripts/run_analytic.py all
 ```
 
-To reproduce a short FK interval:
-
-```sh
-python3 -B scripts/run_fk.py --lo 1000000000 --hi 1000004096
-```
-
-The optional full calculation is substantial:
-
-```sh
-python3 -B scripts/run_fk.py --full --workers 1
-```
-
-Each batch is generated and independently replayed before its witness files are
-discarded. Small receipts remain. Use `--keep-witnesses` only if local retention
-is wanted.
-
 ## Principal-prime discovery
 
-The distributed certificates suffice to check principality without searching.
-To run a fresh search from the public Miller seeds:
+The certificates suffice to check principality without searching. To start a
+fresh search from Miller's published witnesses:
 
 ```sh
 python3 -B scripts/recover_primes.py --workers 1 --seconds 35 --waves 50
 ```
 
-The program searches for elements whose norms establish principality of the
-listed primes. It saves checkpoints and checks every accepted norm and
-factorization exactly. The search is randomized; the command above can be
-repeated to continue from a checkpoint. See the [method](docs/PRINCIPALITY_METHOD.md)
-and [search instructions](docs/REPRODUCE.md#principal-prime-search).
+The search saves checkpoints and checks each accepted norm and factorization
+exactly. It is randomized; repeat the command to continue from its checkpoint.
+See the [method](docs/PRINCIPALITY_METHOD.md) and
+[search instructions](docs/REPRODUCE.md#principal-prime-search).
 
 ## Results and contributions
 
-The adopted bounds are r_K<0.142, h_K R_K<7.92e114,
-G_M>4.416e103, R_K>1.76e104, and h_K<4.5e10.
-All 64 faithful characters were excluded for each relevant prime q.
+The bounds are r_K<0.142, hR<7.92e114, G_M>1.981e105,
+R>7.92e105 and h<10^9. The prime-divisor exclusion is
+[Fukuda--Komatsu 2011, Corollary 1.2](https://doi.org/10.1142/S1793042111004782).
 
 AI assistance and published sources are credited in
-[CONTRIBUTIONS.md](CONTRIBUTIONS.md).
-
-[MANIFEST.json](MANIFEST.json) identifies the exact distributed files.
-[VALIDATION.json](VALIDATION.json) records completed checks.
+[CONTRIBUTIONS.md](CONTRIBUTIONS.md). [MANIFEST.json](MANIFEST.json) identifies
+the exact distributed files; [VALIDATION.json](VALIDATION.json) records checks.
 
 ## Copyright and license
 

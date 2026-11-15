@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "implementation": "PARI-only independent polynomial construction and integer resultant",
+  "norm_checks": 64,
+  "proved_factor_checks": 285,
+  "cpu_seconds": 2.0977,
+  "input_sha256": "3a46355c7ad70ca7c651d8248f04585540a97a9a267ca5381f1b4245a9931294"
+}
